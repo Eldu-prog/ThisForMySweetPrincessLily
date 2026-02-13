@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For My Princess Lily</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&family=Inter:wght@200;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="min-h-screen text-slate-800 selection:bg-rose-200">
+
+    <div class="fixed inset-0 pointer-events-none" id="heart-bg"></div>
+
+    <main class="max-w-2xl mx-auto px-6 py-24 relative z-10">
+        <section class="text-center mb-48 reveal active">
+            <h1 class="cursive text-7xl md:text-8xl text-rose-500 mb-8">Lily</h1>
+            <p class="text-xs uppercase tracking-[0.5em] text-rose-400 font-bold mb-12">        Cork .... Chișinău</p>
+            <div class="liquid-glass inline-block px-12 py-5 pulse">
+                <span class="text-rose-600 font-medium text-lg tracking-wide">For my sweetest, evermost gorgeous Princess</span>
+            </div>
+            <div class="mt-40 text-rose-300 animate-bounce">
+                <p class="text-xs uppercase tracking-widest font-bold mb-2">Scroll down</p>
+                <span class="text-3xl font-thin">↓</span>
+            </div>
+        </section>
+        <section class="liquid-glass p-10 mb-32 reveal">
+            <h2 class="text-xs uppercase tracking-widest text-rose-500 font-bold mb-8 opacity-70">A note for you</h2>
+            <div class="space-y-8 text-slate-700 leading-relaxed text-xl font-light">
+                <p>Lily, I wanted to make this space just for us. A place where the distance does not matter and where we can just be ourselves.</p>
+                <p>I know things have been heavy lately with streses. But look at this and remember that I am here.. oki? I am not going anywhere. You are not alone in this ever.</p>
+                <p>You are the most precious person to me. My heart is always sitting right next to yours. I have got you always 🫂❤️</p>
+            </div>
+        </section>
+
+        <div class="reveal">
+            <section class="grid grid-cols-1 gap-6 mb-32">
+                <div class="liquid-glass p-10 group overflow-hidden relative border-b-4 border-rose-200">
+                    <div class="absolute -right-4 -top-4 text-7xl opacity-5">💍</div>
+                    <h3 class="text-2xl font-semibold text-rose-600 mb-4">The Promise</h3>
+                    <p class="text-lg text-slate-600 font-light leading-relaxed">No matter the culture and no matter the distance, I choose you. I will be the one standing in front of you, protecting you always. You are my priority, Lily.</p>
+                </div>
+                <div class="liquid-glass p-10 group overflow-hidden relative border-b-4 border-rose-200">
+                    <div class="absolute -right-4 -top-4 text-7xl opacity-5">🏠</div>
+                    <h3 class="text-2xl font-semibold text-rose-600 mb-4">The Safe Space</h3>
+                    <p class="text-lg text-slate-600 font-light leading-relaxed">When the world is too loud or when you are numb or hurting, lay your head on my chest. I want to be the place where you finally feel grounded and safe.</p>
+                </div>
+            </section>
+        </div>
+
+        <section class="mb-32 reveal">
+            <h2 class="text-center text-xs uppercase tracking-widest text-rose-400 font-bold mb-12">Tap your mood</h2>
+            <div class="grid grid-cols-2 gap-4">
+                <button onclick="showMessage('numb')" class="ios-btn p-8 text-center">
+                    <span class="block text-3xl mb-3">🌫️</span>
+                    <span class="text-xs font-bold tracking-widest uppercase opacity-70">Numb</span>
+                </button>
+                <button onclick="showMessage('unseen')" class="ios-btn p-8 text-center">
+                    <span class="block text-3xl mb-3">👁️</span>
+                    <span class="text-xs font-bold tracking-widest uppercase opacity-70">Unseen</span>
+                </button>
+                <button onclick="showMessage('worried')" class="ios-btn p-8 text-center">
+                    <span class="block text-3xl mb-3">😟</span>
+                    <span class="text-xs font-bold tracking-widest uppercase opacity-70">Worried</span>
+                </button>
+                <button onclick="showMessage('beautiful')" class="ios-btn p-8 text-center">
+                    <span class="block text-3xl mb-3">👑</span>
+                    <span class="text-xs font-bold tracking-widest uppercase opacity-70">Beautiful</span>
+                </button>
+            </div>
+            
+            <div id="message-box" class="hidden liquid-glass p-10 mt-10 text-center border-rose-100">
+                <p id="display-text" class="text-2xl italic text-rose-900 font-light"></p>
+            </div>
+        </section>
+
+        <section id="valentine-question" class="liquid-glass p-12 text-center my-40 reveal">
+            <div id="question-content">
+                <div class="text-5xl mb-10">💌</div>
+                <h2 class="cursive text-6xl text-rose-500 mb-10">Lily?...</h2>
+                <p class="text-xl text-slate-500 mb-16 font-light leading-relaxed">I know we are still figuring things out, we known each other for so long, but we are much close, confident but I do not want to spend this day without asking you.</p>
+                <h3 class="text-3xl font-light text-slate-800 mb-20 tracking-tight">Will you be my Valentine?</h3>
+                
+                <div class="flex flex-col gap-6 items-center">
+                    <button onclick="acceptValentine()" class="ios-btn primary-btn w-full py-6 text-2xl font-semibold active:scale-95 transition-transform">
+                        YES ❤️
+                    </button>
+                    <button id="no-btn" onmouseover="moveNo()" onclick="moveNo()" class="px-10 py-3 rounded-full ios-btn text-rose-500 text-sm tracking-widest font-bold bg-white/60 shadow-sm">
+                        No?
+                    </button>
+                </div>
+            </div>
+
+            <div id="success-message" class="hidden py-10">
+                <div class="text-7xl mb-8 pulse">🫂❤️✨</div>
+                <h2 class="cursive text-6xl text-rose-500 mb-6">I am the luckiest guy</h2>
+                <p class="text-xl text-slate-600 font-light italic mb-8">I have got you, Lily, and you are stuck with me now. Okay?</p>
+                <div class="text-4xl mt-10 kiss-text scale-125">MWWWWAAAHHHHHH</div>
+            </div>
+        </section>
+
+        <footer class="text-center text-rose-300 text-[10px] tracking-[0.3em] font-bold mt-48 pb-10 uppercase">
+            Stuck with you forever <br><br><br>
+             I'll also update this space.. with other themes hehe, be sure to check back at times! :)
+        </footer>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,92 @@
+:root {
+    --glass-bg: rgba(255, 255, 255, 0.45);
+    --glass-border: rgba(255, 255, 255, 0.7);
+}
+
+body {
+    background-color: #fdf2f8;
+    background-image: 
+        radial-gradient(at 0% 0%, hsla(330,100%,95%,1) 0, transparent 50%), 
+        radial-gradient(at 50% 0%, hsla(350,100%,92%,1) 0, transparent 50%), 
+        radial-gradient(at 100% 0%, hsla(340,100%,95%,1) 0, transparent 50%);
+    font-family: 'Inter', sans-serif;
+    overflow-x: hidden;
+    scroll-behavior: smooth;
+}
+
+.cursive { 
+    font-family: 'Dancing Script', cursive; 
+}
+
+.liquid-glass {
+    background: var(--glass-bg);
+    backdrop-filter: blur(20px) saturate(180%);
+    -webkit-backdrop-filter: blur(20px) saturate(180%);
+    border: 1px solid var(--glass-border);
+    box-shadow: 0 12px 40px 0 rgba(244, 63, 94, 0.08);
+    border-radius: 28px;
+}
+
+.ios-btn {
+    background: rgba(255, 255, 255, 0.7);
+    backdrop-filter: blur(12px);
+    border: 1.5px solid rgba(255, 255, 255, 0.9);
+    border-radius: 20px;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.ios-btn:hover {
+    background: rgba(255, 255, 255, 0.95);
+    transform: scale(1.03) translateY(-3px);
+    box-shadow: 0 10px 30px rgba(244, 63, 94, 0.15);
+}
+
+.primary-btn {
+    background: linear-gradient(135deg, #f43f5e, #fb7185);
+    color: white;
+    box-shadow: 0 10px 35px rgba(244, 63, 94, 0.4);
+    border: none;
+}
+
+.reveal {
+    opacity: 0;
+    transform: translateY(50px);
+    transition: opacity 1.2s cubic-bezier(0.21, 0.6, 0.35, 1), 
+                transform 1.2s cubic-bezier(0.21, 0.6, 0.35, 1);
+    will-change: transform, opacity;
+}
+
+.reveal.active {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.heart-float {
+    position: absolute;
+    animation: float 8s ease-in-out infinite;
+    filter: blur(0.5px);
+    z-index: 0;
+    pointer-events: none;
+}
+
+@keyframes float {
+    0%, 100% { transform: translate(0, 0) rotate(0deg); }
+    50% { transform: translate(15px, -35px) rotate(8deg); }
+}
+
+.pulse { 
+    animation: pulse 3s infinite ease-in-out; 
+}
+
+@keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.03); }
+}
+
+.kiss-text {
+    background: linear-gradient(to right, #f43f5e, #db2777);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    font-weight: 900;
+    letter-spacing: 2px;
+}
